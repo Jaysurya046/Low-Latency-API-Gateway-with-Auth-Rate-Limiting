@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  gateway:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - JWT_SECRET=production-secret-key-123
+      - INTERNAL_API_KEY=internal-service-key-xyz
+      - TRADE_SERVICE_URL=http://trade-service:4000
+      - WALLET_SERVICE_URL=http://wallet-service:4001
+      - ANALYTICS_SERVICE_URL=http://analytics-service:4002
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
